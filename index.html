@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- لوگوی رسمی (SRMP-Logo-Kit، ۱۴۰۵/۰۸/۲۳): نسخه‌ی روشن/تیره برای زبانه‌ی مرورگر بر اساس تم سیستم. -->
+    <link rel="icon" type="image/svg+xml" href="/SRMP-Logo-Kit/SRMP-Icon-Light.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/SRMP-Logo-Kit/SRMP-Icon-Dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/SRMP-Logo-Kit/SRMP-Icon-Light.png" />
+    <link rel="apple-touch-icon" href="/SRMP-Logo-Kit/SRMP-Icon-Light.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>SRMP — سامانه مدیریت گزارش‌های کارگاهی</title>
+    <script>
+      // بررسی احراز هویت
+      if (localStorage.getItem('srmp_authenticated') !== 'true') {
+        window.location.href = '/login.html';
+      }
+      
+      // طبق پیاده‌سازی Dark Mode (lib/theme.ts): پیش از اولین Paint اجرا می‌شود تا رنگ صفحه چشمک نزند.
+      (function () {
+        var stored = localStorage.getItem('srmp_theme');
+        var pref = stored === 'light' || stored === 'dark' ? stored : null;
+        var resolved = pref || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', resolved);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CdI-_6PV.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-COiEfhsA.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C6QC6I4B.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

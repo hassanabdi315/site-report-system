@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>ورود به سامانه — SRMP</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Vazirmatn', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      
+      .login-container {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+      }
+      
+      .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      
+      .login-header h1 {
+        color: #333;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      
+      .login-header p {
+        color: #666;
+        font-size: 14px;
+      }
+      
+      .form-group {
+        margin-bottom: 20px;
+      }
+      
+      .form-group label {
+        display: block;
+        color: #333;
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      
+      .form-group input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: 'Vazirmatn', sans-serif;
+        transition: border-color 0.3s;
+      }
+      
+      .form-group input:focus {
+        outline: none;
+        border-color: #667eea;
+      }
+      
+      .form-group input[type="password"] {
+        font-family: 'IBM Plex Mono', monospace;
+        letter-spacing: 2px;
+      }
+      
+      .login-button {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: 'Vazirmatn', sans-serif;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      
+      .login-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      }
+      
+      .login-button:active {
+        transform: translateY(0);
+      }
+      
+      .error-message {
+        background: #fee;
+        color: #c33;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        text-align: center;
+        display: none;
+      }
+      
+      .error-message.show {
+        display: block;
+      }
+      
+      .success-message {
+        background: #efe;
+        color: #3c3;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        text-align: center;
+        display: none;
+      }
+      
+      .success-message.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <h1>ورود به سامانه</h1>
+        <p>سامانه مدیریت گزارش‌های کارگاهی</p>
+      </div>
+      
+      <div class="success-message" id="successMessage">
+        ورود موفقیت‌آمیز! در حال انتقال...
+      </div>
+      
+      <div class="error-message" id="errorMessage">
+        نام کاربری یا رمز عبور اشتباه است
+      </div>
+      
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">نام کاربری</label>
+          <input type="text" id="username" name="username" required autocomplete="username" value="Admin321">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">رمز عبور</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        
+        <button type="submit" class="login-button">ورود</button>
+      </form>
+    </div>
+    
+    <script>
+      // اطلاعات ورود
+      const CORRECT_USERNAME = 'Admin321';
+      const CORRECT_PASSWORD = '987654321';
+      
+      // چک کردن اگر قبلاً login شده
+      if (localStorage.getItem('srmp_authenticated') === 'true') {
+        window.location.href = 'index.html';
+      }
+      
+      // Handle login
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        
+        console.log('=== Login Attempt ===');
+        console.log('Entered username:', username);
+        console.log('Correct username:', CORRECT_USERNAME);
+        console.log('Username match:', username === CORRECT_USERNAME);
+        console.log('Entered password:', password);
+        console.log('Correct password:', CORRECT_PASSWORD);
+        console.log('Password match:', password === CORRECT_PASSWORD);
+        
+        // چک کردن اطلاعات
+        if (username === CORRECT_USERNAME && password === CORRECT_PASSWORD) {
+          // Login موفق
+          console.log('✅ Login successful!');
+          errorMessage.classList.remove('show');
+          successMessage.classList.add('show');
+          localStorage.setItem('srmp_authenticated', 'true');
+          
+          setTimeout(function() {
+            window.location.href = 'index.html';
+          }, 1000);
+        } else {
+          // Login ناموفق
+          console.log('❌ Login failed!');
+          successMessage.classList.remove('show');
+          errorMessage.classList.add('show');
+          document.getElementById('password').value = '';
+          
+          setTimeout(function() {
+            errorMessage.classList.remove('show');
+          }, 3000);
+        }
+      });
+    </script>
+  </body>
+</html>

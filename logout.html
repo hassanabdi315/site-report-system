@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>خروج از سامانه — SRMP</title>
+    <script>
+      // پاک کردن session و redirect به صفحه login
+      localStorage.removeItem('srmp_authenticated');
+      window.location.href = '/login.html';
+    </script>
+  </head>
+  <body>
+    <p>در حال خروج...</p>
+  </body>
+</html>
